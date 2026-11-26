@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#176b52"><meta name="color-scheme" content="light dark"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="description" content="حاسبات صحية وتغذوية مجانية: BMI، السعرات، البروتين، الماكروز، نبض القلب وغيرها"><meta property="og:title" content="كل صح – الحسابات الصحية"><meta property="og:description" content="حاسبات صحية وتغذوية بالعربية تعمل على الجوال"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>كل صح – الحسابات الصحية</title>
+<style>
+:root{--green:#176b52;--gtext:#176b52;--light:#eaf5ef;--orange:#e58a35;--ink:#20312b;--muted:#66756f;--line:#dce8e1;--line2:#cbd9d1;--bg:#f5f8f6;--card:#fff;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1714;--card:#18231f;--light:#1f3a30;--ink:#e6efe9;--muted:#9bb0a6;--line:#2a3d35;--line2:#3a5247;--green:#2a8f6e;--gtext:#6fd6ae}}
+:root[data-theme="dark"]{--bg:#0f1714;--card:#18231f;--light:#1f3a30;--ink:#e6efe9;--muted:#9bb0a6;--line:#2a3d35;--line2:#3a5247;--green:#2a8f6e;--gtext:#6fd6ae}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.6}
+header{background:linear-gradient(135deg,#155d49,#258365);color:white;padding:calc(24px + env(safe-area-inset-top,0px)) 18px 30px}
+.wrap{max-width:980px;margin:auto}header h1{margin:0;font-size:28px}header p{margin:5px 0 0;opacity:.9}
+main{padding:20px 14px 40px}.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin-bottom:18px}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:13px;padding:12px 10px;color:var(--ink);font-weight:bold;cursor:pointer;min-height:54px}
+.tab.active{background:var(--light);border-color:var(--green);color:var(--gtext)}
+.panel{display:none;scroll-margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 4px 16px #163d2a0a}.panel.active{display:block}
+h2{margin:0 0 6px;font-size:22px}.desc{color:var(--muted);margin:0 0 18px;font-size:14px}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}
+label{display:block;font-size:14px;font-weight:bold;margin-bottom:5px}
+input,select{width:100%;border:1px solid var(--line2);border-radius:10px;padding:11px;background:var(--card);font:inherit;color:inherit}
+button.calc{margin-top:17px;background:var(--green);color:white;border:0;border-radius:10px;padding:12px 20px;font:inherit;font-weight:bold;cursor:pointer}
+.result{margin-top:17px;padding:15px;border-radius:12px;background:var(--light);border:1px solid var(--line);display:none}
+.result.show{display:block}.big{font-size:25px;font-weight:bold;color:var(--gtext)}.small{font-size:13px;color:var(--muted)}
+.note{margin-top:18px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sharebtn{font:inherit;font-weight:bold;cursor:pointer;border-radius:999px;padding:8px 14px;font-size:14px}
+.sharebtn.app{background:#ffffff22;color:#fff;border:1px solid #ffffff66;white-space:nowrap}
+.sharebtn.res{display:block;margin-top:12px;background:transparent;color:var(--gtext);border:1px solid var(--green)}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#20312b;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}.toast.on{opacity:1}
+.zone{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}.zone:last-child{border:0}
+@media(max-width:520px){header h1{font-size:24px}.panel{padding:15px}.tab{font-size:13px;padding:10px 7px}}
+</style>
+
+<style>
+html { -webkit-text-size-adjust: 100%; }
+body { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+input, select, button { max-width: 100%; }
+@media (max-width: 600px) {
+  body { overflow-x: hidden; }
+  main, .container, .app, .content { max-width: 100%; }
+  input, select, button { font-size: 16px; }
+}
+</style>
+
+</head>
+<body>
+<header><div class="wrap head"><div><h1>كل صح</h1><p>الحسابات الصحية</p></div><button class="sharebtn app" onclick="shareApp()">مشاركة ↗</button></div></header>
+<main class="wrap">
+<div class="tabs" role="tablist">
+<button class="tab active" data-panel="bmi">مؤشر كتلة الجسم</button>
+<button class="tab" data-panel="energy">الاحتياجات اليومية</button>
+<button class="tab" data-panel="carbs">حساب الكربوهيدرات</button>
+<button class="tab" data-panel="sport">تغذية الرياضيين</button>
+<button class="tab" data-panel="waist">محيط الخصر</button>
+<button class="tab" data-panel="water">احتياج الماء</button>
+<button class="tab" data-panel="fat">نسبة الدهون</button>
+<button class="tab" data-panel="muscle">تقدير الكتلة العضلية</button>
+<button class="tab" data-panel="inbody">تفسير نتائج InBody</button>
+<button class="tab" data-panel="protein">احتياج البروتين</button>
+<button class="tab" data-panel="target">الوزن المستهدف</button>
+<button class="tab" data-panel="progress">متابعة الوزن</button>
+<button class="tab" data-panel="macros">حساب الماكروز</button>
+<button class="tab" data-panel="whr">نسبة الخصر إلى الورك</button>
+<button class="tab" data-panel="homa">مقاومة الإنسولين HOMA-IR</button>
+<button class="tab" data-panel="hrz">نبض القلب المستهدف</button>
+</div>
+<section class="panel active" id="bmi"><h2>مؤشر كتلة الجسم (BMI)</h2><p class="desc">للبالغين من عمر 20 سنة فأكثر.</p>
+<div class="formgrid"><div><label>الوزن (كجم)</label><input id="b-weight" type="number" min="1" step=".1" placeholder="مثال: 75"></div><div><label>الطول (سم)</label><input id="b-height" type="number" min="50" step=".1" placeholder="مثال: 170"></div></div>
+<button class="calc" onclick="bmi()">احسب المؤشر</button><div class="result" id="b-result"></div><div class="note">تصنيفات البالغين لا تستخدم للأطفال والمراهقين؛ يلزم تقييم BMI بالنسبة للعمر والجنس ومخططات النمو.</div></section>
+
+<section class="panel" id="energy"><h2>الاحتياجات اليومية من الطاقة</h2><p class="desc">تقدير السعرات للمحافظة على الوزن أو تغييره.</p>
+<div class="formgrid"><div><label>الجنس</label><select id="e-sex"><option value="m">ذكر</option><option value="f">أنثى</option></select></div><div><label>العمر (سنة)</label><input id="e-age" type="number" min="18" max="100"></div><div><label>الوزن (كجم)</label><input id="e-weight" type="number" min="1" step=".1"></div><div><label>الطول (سم)</label><input id="e-height" type="number" min="50" step=".1"></div><div><label>مستوى النشاط</label><select id="e-activity"><option value="1.2">قليل الحركة</option><option value="1.375">نشاط خفيف (1–3 أيام/أسبوع)</option><option value="1.55">نشاط متوسط (3–5 أيام/أسبوع)</option><option value="1.725">نشاط عالٍ (6–7 أيام/أسبوع)</option><option value="1.9">نشاط شديد جدًا</option></select></div><div><label>الهدف</label><select id="e-goal"><option value="0">المحافظة على الوزن</option><option value="-300">خسارة تدريجية</option><option value="300">زيادة تدريجية</option></select></div></div>
+<button class="calc" onclick="energy()">احسب الاحتياج</button><div class="result" id="e-result"></div><div class="note">معادلة Mifflin–St Jeor مع معامل النشاط. الناتج تقديري ويحتاج متابعة الوزن وتعديل السعرات حسب الاستجابة.</div></section>
+
+<section class="panel" id="carbs"><h2>حساب الكربوهيدرات اليومية</h2><p class="desc">حساب الكمية حسب السعرات والنسبة المختارة وتوزيعها على الوجبات.</p>
+<div class="formgrid"><div><label>السعرات اليومية (كيلوكالوري)</label><input id="c-cal" type="number" min="500" placeholder="مثال: 2000"></div><div><label>نسبة السعرات من الكربوهيدرات (%)</label><input id="c-pct" type="number" min="0" max="100" value="45"></div><div><label>عدد الوجبات</label><input id="c-meals" type="number" min="1" max="10" value="3"></div></div>
+<button class="calc" onclick="carbs()">احسب الكربوهيدرات</button><div class="result" id="c-result"></div><div class="note">كل 1 جرام كربوهيدرات يوفر نحو 4 كيلوكالوري. لمرضى السكري، تُحدد الكمية فرديًا مع الفريق المعالج، خاصة مع الإنسولين أو الأدوية التي قد تسبب هبوط السكر.</div></section>
+
+<section class="panel" id="sport"><h2>تغذية الرياضيين</h2><p class="desc">تقدير الطاقة والبروتين والكربوهيدرات اليومية حسب التدريب.</p>
+<div class="formgrid"><div><label>الجنس</label><select id="s-sex"><option value="m">ذكر</option><option value="f">أنثى</option></select></div><div><label>العمر (سنة)</label><input id="s-age" type="number" min="18" max="100"></div><div><label>الوزن (كجم)</label><input id="s-weight" type="number" min="1" step=".1"></div><div><label>الطول (سم)</label><input id="s-height" type="number" min="50" step=".1"></div><div><label>حجم التدريب</label><select id="s-load"><option value="1.55">متوسط</option><option value="1.725">عالٍ</option><option value="1.9">شديد جدًا</option></select></div><div><label>هدف التدريب</label><select id="s-goal"><option value="0">الأداء/المحافظة</option><option value="-250">خفض الدهون تدريجيًا</option><option value="250">زيادة الكتلة تدريجيًا</option></select></div></div>
+<button class="calc" onclick="sport()">احسب احتياجات الرياضي</button><div class="result" id="s-result"></div><div class="note">تقديرات عامة للبالغين؛ تختلف حسب الرياضة والمرحلة التدريبية. لا تعتمد هذه الحاسبة للأطفال أو الحالات الطبية دون اختصاصي.</div></section>
+
+<section class="panel" id="waist"><h2>محيط الخصر ونسبة الخصر إلى الطول</h2><p class="desc">مؤشر مبسط لتقييم الدهون المركزية لدى البالغين.</p>
+<div class="formgrid"><div><label>محيط الخصر (سم)</label><input id="w-waist" type="number" min="1" step=".1"></div><div><label>الطول (سم)</label><input id="w-height" type="number" min="50" step=".1"></div></div>
+<button class="calc" onclick="waist()">احسب النسبة</button><div class="result" id="w-result"></div><div class="note">قاعدة إرشادية شائعة: محيط الخصر أقل من نصف الطول. تختلف حدود المخاطر حسب الجنس والأصل العرقي والإرشادات.</div></section>
+
+<section class="panel" id="water"><h2>احتياج الماء اليومي</h2><p class="desc">تقدير مبدئي للسوائل وليس وصفة ثابتة.</p>
+<div class="formgrid"><div><label>الوزن (كجم)</label><input id="h-weight" type="number" min="1" step=".1"></div><div><label>النشاط/الحرارة</label><select id="h-activity"><option value="0">نشاط عادي</option><option value="500">تمرين أو حرارة معتدلة</option><option value="1000">تمرين طويل أو جو حار</option></select></div></div>
+<button class="calc" onclick="water()">احسب التقدير</button><div class="result" id="h-result"></div><div class="note">قد تختلف الحاجة مع الطقس والتعرق والحمل والرضاعة وأمراض القلب أو الكلى والأدوية. اتبع تعليمات الطبيب عند تقييد السوائل.</div></section>
+
+<section class="panel" id="fat"><h2>تقدير نسبة الدهون في الجسم</h2><p class="desc">معادلة Deurenberg للبالغين: تقدير إحصائي يعتمد على BMI والعمر والجنس.</p>
+<div class="formgrid"><div><label>الجنس</label><select id="f-sex"><option value="m">ذكر</option><option value="f">أنثى</option></select></div><div><label>العمر (سنة)</label><input id="f-age" type="number" min="18" max="100"></div><div><label>الوزن (كجم)</label><input id="f-weight" type="number" min="1" step=".1"></div><div><label>الطول (سم)</label><input id="f-height" type="number" min="50" step=".1"></div></div>
+<button class="calc" onclick="fat()">قدّر نسبة الدهون</button><div class="result" id="f-result"></div><div class="note">المعادلة: % الدهون = 1.20 × BMI + 0.23 × العمر − 10.8 × الجنس − 5.4 (ذكر=1، أنثى=0). قد تقل دقتها لدى الرياضيين وكبار السن وبعض الفئات؛ لا تُعد قياسًا مباشرًا.</div></section>
+
+<section class="panel" id="muscle"><h2>تقدير الكتلة العضلية</h2><p class="desc">نقدّم تقدير الكتلة الخالية من الدهون، وليس كتلة العضلات الهيكلية مباشرة.</p>
+<div class="formgrid"><div><label>الجنس</label><select id="m-sex"><option value="m">ذكر</option><option value="f">أنثى</option></select></div><div><label>العمر (سنة)</label><input id="m-age" type="number" min="18" max="100"></div><div><label>الوزن (كجم)</label><input id="m-weight" type="number" min="1" step=".1"></div><div><label>الطول (سم)</label><input id="m-height" type="number" min="50" step=".1"></div></div>
+<button class="calc" onclick="muscle()">قدّر الكتلة الخالية من الدهون</button><div class="result" id="m-result"></div><div class="note">المعادلة: Boer (1984) لتقدير الكتلة الخالية من الدهون (FFM). لا تساوي FFM الكتلة العضلية؛ فهي تشمل الماء والعظام والأعضاء والأنسجة الأخرى. قياس العضلات يتطلب وسيلة تركيب جسم أو تقييمًا متخصصًا.</div></section>
+
+<section class="panel" id="inbody"><h2>تفسير نتائج InBody</h2>
+<p class="desc">أدخل القيم الظاهرة في تقريرك. سنشرحها بصورة عامة، مع الاعتماد على النطاق المرجعي المطبوع في التقرير عند إدخاله.</p>
+<div class="formgrid">
+<div><label>العمر (سنة)</label><input id="ib-age" type="number" min="1" max="120"></div>
+<div><label>الجنس</label><select id="ib-sex"><option value="m">ذكر</option><option value="f">أنثى</option></select></div>
+<div><label>الطول (سم)</label><input id="ib-height" type="number" min="50" step=".1"></div>
+<div><label>الوزن (كجم)</label><input id="ib-weight" type="number" min="1" step=".1"></div>
+<div><label>نسبة الدهون في الجسم (%)</label><input id="ib-pbf" type="number" min="0" max="80" step=".1" placeholder="اختياري"></div>
+<div><label>كتلة الدهون (كجم)</label><input id="ib-fat" type="number" min="0" step=".1" placeholder="اختياري"></div>
+<div><label>كتلة العضلات الهيكلية SMM (كجم)</label><input id="ib-smm" type="number" min="0" step=".1" placeholder="اختياري"></div>
+<div><label>ماء الجسم الكلي TBW (لتر)</label><input id="ib-tbw" type="number" min="0" step=".1" placeholder="اختياري"></div>
+<div><label>كتلة الجسم الخالية من الدهون FFM (كجم)</label><input id="ib-ffm" type="number" min="0" step=".1" placeholder="اختياري"></div>
+<div><label>مؤشر الدهون الحشوية أو مستوى الدهون الحشوية</label><input id="ib-visceral" type="text" placeholder="أدخل القيمة كما في التقرير"></div>
+<div><label>النطاق المرجعي لنسبة الدهون (اختياري)</label><input id="ib-pbf-range" type="text" placeholder="مثال: 10–20%"></div>
+<div><label>النطاق المرجعي للكتلة العضلية (اختياري)</label><input id="ib-smm-range" type="text" placeholder="حسب التقرير"></div>
+</div>
+<button class="calc" onclick="interpretInbody()">فسّر القراءات</button>
+<div class="result" id="ib-result"></div>
+<div class="note">التفسير إرشادي ولا يشخّص مرضًا. تتأثر نتائج تحليل المقاومة الكهربائية بالترطيب والطعام والتمرين ووقت القياس. للحصول على مقارنة أدق، يُفضّل القياس في ظروف متشابهة واتباع تعليمات الجهاز.</div>
+</section>
+
+
+<section class="panel" id="protein"><h2>احتياج البروتين اليومي</h2><p class="desc">تقدير حسب الوزن والهدف، مع توزيع اختياري على الوجبات.</p><div class="formgrid"><div><label>الوزن (كجم)</label><input id="p-weight" type="number" min="1" step=".1"></div><div><label>الهدف</label><select id="p-goal"><option value="0.9">صحة عامة / نشاط قليل (0.8–1.0)</option><option value="1.2">نشاط متوسط (1.0–1.4)</option><option value="1.4" selected>خسارة دهون مع الحفاظ على العضلات (1.2–1.6)</option><option value="1.8">بناء عضلات / مقاومة (1.6–2.2)</option><option value="1.6">رياضي (1.4–2.0)</option></select></div><div><label>عدد الوجبات</label><input id="p-meals" type="number" min="1" max="10" value="3"></div></div><button class="calc" onclick="protein()">احسب البروتين</button><div class="result" id="p-result"></div><div class="note">القيمة المختارة نقطة وسطية تقريبية داخل نطاق الهدف. في السمنة الشديدة قد يلزم استخدام وزن مرجعي أو معدل، وفي أمراض الكلى يجب الرجوع للطبيب أو اختصاصي التغذية.</div></section>
+<section class="panel" id="target"><h2>الوزن المستهدف</h2><p class="desc">نطاق حسابي تقريبي للبالغين وفق BMI، مع إمكانية حساب هدف شخصي.</p><div class="formgrid"><div><label>الطول (سم)</label><input id="t-height" type="number" min="50" step=".1"></div><div><label>الوزن الحالي (كجم) — اختياري</label><input id="t-current" type="number" min="1" step=".1"></div><div><label>هدف شخصي (كجم) — اختياري</label><input id="t-goal" type="number" min="1" step=".1"></div></div><button class="calc" onclick="targetWeight()">احسب النطاق</button><div class="result" id="t-result"></div><div class="note">نطاق BMI 18.5–24.9 للبالغين فقط. لا يُستخدم وحده لتقييم الرياضيين أو الأطفال أو الحمل، ولا يحدد الوزن الأنسب طبيًا لكل شخص.</div></section>
+<section class="panel" id="progress"><h2>متابعة معدل تغير الوزن</h2><p class="desc">احسب متوسط التغير الأسبوعي بين قياسين.</p><div class="formgrid"><div><label>الوزن السابق (كجم)</label><input id="pr-start" type="number" min="1" step=".1"></div><div><label>الوزن الحالي (كجم)</label><input id="pr-now" type="number" min="1" step=".1"></div><div><label>الفترة (أسابيع)</label><input id="pr-weeks" type="number" min=".1" step=".1"></div></div><button class="calc" onclick="progressWeight()">احسب التغير</button><div class="result" id="pr-result"></div><div class="note">المعدل وصف لما حدث وليس توصية. يتأثر الوزن بالماء ومحتوى الجهاز الهضمي؛ قارن قياسات متشابهة الظروف.</div></section>
+<section class="panel" id="macros"><h2>تحويل الماكروز إلى سعرات</h2><p class="desc">احسب الطاقة والنسب المئوية من البروتين والكربوهيدرات والدهون.</p><div class="formgrid"><div><label>البروتين (جم)</label><input id="ma-protein" type="number" min="0" step=".1" value="100"></div><div><label>الكربوهيدرات (جم)</label><input id="ma-carbs" type="number" min="0" step=".1" value="200"></div><div><label>الدهون (جم)</label><input id="ma-fat" type="number" min="0" step=".1" value="60"></div></div><button class="calc" onclick="macros()">احسب السعرات</button><div class="result" id="ma-result"></div><div class="note">الحساب يستخدم 4 سعرات/جم للبروتين والكربوهيدرات و9 سعرات/جم للدهون. قد تختلف الطاقة الفعلية قليلًا بسبب الألياف وعوامل أخرى.</div></section>
+<section class="panel" id="whr"><h2>نسبة الخصر إلى الورك</h2><p class="desc">مؤشر إضافي لتوزيع الدهون لدى البالغين.</p><div class="formgrid"><div><label>محيط الخصر (سم)</label><input id="wh-waist" type="number" min="1" step=".1"></div><div><label>محيط الورك (سم)</label><input id="wh-hip" type="number" min="1" step=".1"></div><div><label>الجنس</label><select id="wh-sex"><option value="m">ذكر</option><option value="f">أنثى</option></select></div></div><button class="calc" onclick="whr()">احسب النسبة</button><div class="result" id="wh-result"></div><div class="note">تُستخدم حدود إرشادية شائعة: أكثر من 0.90 للرجال أو 0.85 للنساء قد يرتبط بزيادة المخاطر. التفسير يتأثر بالعمر والسكان والسياق الصحي ولا يشخّص مرضًا.</div></section>
+
+
+<section class="panel" id="homa"><h2>حاسبة مقاومة الإنسولين (HOMA-IR)</h2>
+<p class="desc">تقدير مؤشر HOMA1-IR باستخدام سكر الدم الصائم والإنسولين الصائم من عينة متزامنة.</p>
+<div class="formgrid">
+<div><label>سكر الدم الصائم</label><input id="ho-glucose" type="number" min="1" step=".1" placeholder="مثال: 95"></div>
+<div><label>وحدة قياس الجلوكوز</label><select id="ho-unit"><option value="mg">mg/dL</option><option value="mmol">mmol/L</option></select></div>
+<div><label>الإنسولين الصائم (µIU/mL أو mIU/L)</label><input id="ho-insulin" type="number" min=".01" step=".01" placeholder="مثال: 10"></div>
+<div><label>حد المقارنة الذي حدده الطبيب أو المختبر (اختياري)</label><input id="ho-cutoff" type="number" min=".1" step=".1" placeholder="اتركه فارغًا إذا لم يتوفر"></div>
+</div>
+<button class="calc" onclick="homaIR()">احسب HOMA-IR</button><div class="result" id="ho-result"></div>
+<div class="note"><b>طريقة الحساب:</b> عند استخدام mg/dL: (الجلوكوز × الإنسولين) ÷ 405. وعند استخدام mmol/L: (الجلوكوز × الإنسولين) ÷ 22.5. يلزم الصيام عادةً 8–12 ساعة، وقياس الجلوكوز والإنسولين في العينة نفسها. لا يوجد حد تشخيصي عالمي موحد؛ تختلف القيم المرجعية باختلاف العمر والسكان وطريقة قياس الإنسولين والمختبر. لا يُستخدم المؤشر وحده لتشخيص مقاومة الإنسولين أو السكري، ولا يناسب تفسيره ذاتيًا للأطفال أو الحوامل أو مرضى السكري من النوع الأول أو مستخدمي الإنسولين دون تقييم طبي.</div>
+</section>
+
+<section class="panel" id="hrz"><h2>نبض القلب المستهدف للتمرين</h2><p class="desc">أقصى نبض تقديري ونطاقات شدة التمرين حسب العمر.</p><div class="formgrid"><div><label>العمر (سنة)</label><input id="hr-age" type="number" min="10" max="100"></div><div><label>نبض الراحة (نبضة/د) — اختياري</label><input id="hr-rest" type="number" min="30" max="130" placeholder="لدقة أعلى"></div></div><button class="calc" onclick="heartRate()">احسب النطاقات</button><div class="result" id="hr-result"></div><div class="note">تقدير إحصائي يختلف من شخص لآخر. مرضى القلب ومن يستخدمون أدوية تؤثر على النبض (مثل حاصرات بيتا) يتبعون توجيه الطبيب.</div></section>
+
+</main><div class="toast" id="toast" role="status"></div><footer>نسخة تجريبية للتثقيف والتقدير العام — لا تغني عن التقييم الطبي أو التغذوي الفردي.</footer>
+<script>
+const $=id=>document.getElementById(id);
+function openPanel(id,scroll){const b=document.querySelector('.tab[data-panel="'+id+'"]');if(!b||!$(id))return false;document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(id).classList.add('active');if(scroll)$(id).scrollIntoView({behavior:'smooth',block:'start'});return true}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{openPanel(b.dataset.panel,true);try{history.replaceState(null,'','#'+b.dataset.panel)}catch(e){}}));
+window.addEventListener('hashchange',()=>openPanel(location.hash.slice(1),false));
+if(location.hash)openPanel(location.hash.slice(1),false);
+document.querySelectorAll('input[type=number]').forEach(i=>i.setAttribute('inputmode','decimal'));
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('input')){const p=e.target.closest('.panel'),b=p&&p.querySelector('.calc');if(b){e.preventDefault();b.click()}}});
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
+async function doShare(text){const url=location.href;try{if(navigator.share){await navigator.share({title:'كل صح – الحسابات الصحية',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+try{await navigator.clipboard.writeText(text+'\n'+url);toast('تم نسخ النص');return}catch(e){}
+prompt('انسخ النص للمشاركة:',text+'\n'+url)}
+function shareApp(){doShare('كل صح – حاسبات صحية وتغذوية بالعربية: السعرات، البروتين، BMI وغيرها')}
+function shareResult(id){const c=$(id).cloneNode(true);c.querySelectorAll('button').forEach(b=>b.remove());const title=$(id).closest('.panel').querySelector('h2').textContent;doShare('كل صح – '+title+'\n'+Array.from(c.children).map(x=>x.textContent.trim()).filter(Boolean).join('\n'))}
+function heartRate(){let a=num('hr-age'),rest=$('hr-rest').value.trim()===''?null:Number($('hr-rest').value);if(!valid([a])||a<10||a>100||(rest!==null&&(!Number.isFinite(rest)||rest<30||rest>130)))return alert('أدخل العمر (10–100) ونبض الراحة (30–130) بصورة صحيحة');let mx=208-0.7*a,zs=[['خفيف جدًا',.5,.6],['خفيف (إحماء)',.6,.7],['متوسط',.7,.8],['شديد',.8,.9],['أقصى',.9,1]],f=p=>Math.round(rest!==null?rest+p*(mx-rest):p*mx);show('hr-result','<p>أقصى نبض تقديري</p><div class="big">'+Math.round(mx)+' نبضة/د</div>'+zs.map(z=>'<div class="zone"><span>'+z[0]+'</span><b>'+f(z[1])+'–'+f(z[2])+'</b></div>').join('')+'<p class="small">'+(rest!==null?'حُسبت النطاقات بطريقة Karvonen (احتياطي النبض). ':'حُسبت النطاقات كنسبة من أقصى نبض. ')+'أقصى النبض بمعادلة Tanaka: 208 − 0.7 × العمر.</p>')}
+function show(id,html){const r=$(id);r.innerHTML=html+'<button class="sharebtn res" onclick="shareResult(\''+id+'\')">مشاركة النتيجة ↗</button>';r.classList.add('show');r.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function num(id){return Number($(id).value)}
+function valid(vals){return vals.every(v=>Number.isFinite(v)&&v>0)}
+function bmiValue(w,h){return w/((h/100)**2)}
+function bmi(){let w=num('b-weight'),h=num('b-height')/100;if(!valid([w,h]))return alert('أدخل الوزن والطول بصورة صحيحة');let v=w/(h*h),cat=v<18.5?'نقص وزن':v<25?'وزن ضمن النطاق الطبيعي':v<30?'زيادة وزن':'سمنة';show('b-result',`<div class="big">${v.toFixed(1)}</div><b>${cat}</b><p class="small">الوزن ÷ مربع الطول بالمتر.</p>`)}
+function energy(){let a=num('e-age'),w=num('e-weight'),h=num('e-height'),sex=$('e-sex').value,act=num('e-activity'),goal=num('e-goal');if(!valid([a,w,h])||a<18||a>100)return alert('أدخل العمر (18–100) والوزن والطول بصورة صحيحة');let b=10*w+6.25*h-5*a+(sex==='m'?5:-161),t=b*act;show('e-result',`<p>معدل الأيض الأساسي (BMR)</p><div class="big">${Math.round(b)} kcal</div><p>سعرات المحافظة التقريبية: <b>${Math.round(t)} kcal/يوم</b></p><p>هدفك اليومي المقترح: <b>${Math.round(Math.max(1200,t+goal))} kcal</b></p>${t+goal<1200?'<p class="small">رُفع الهدف إلى حد أدنى 1200 kcal؛ لا يُنصح بأقل منه دون إشراف مختص.</p>':''}`)}
+function carbs(){let cal=num('c-cal'),pct=num('c-pct'),meals=num('c-meals');if(!valid([cal,meals])||!Number.isFinite(pct)||pct<0||pct>100||meals>10||!Number.isInteger(meals))return alert('راجع السعرات والنسبة وعدد الوجبات');let g=cal*pct/100/4;show('c-result',`<div class="big">${g.toFixed(0)} جم/يوم</div><p>متوسط التوزيع على ${meals} وجبات: <b>${(g/meals).toFixed(0)} جم/وجبة</b></p><p class="small">قسمة حسابية وليست توصية علاجية خاصة بالسكري.</p>`)}
+function sport(){let a=num('s-age'),w=num('s-weight'),h=num('s-height'),sex=$('s-sex').value,load=num('s-load'),goal=num('s-goal');if(!valid([a,w,h])||a<18||a>100)return alert('أدخل العمر (18–100) والوزن والطول بصورة صحيحة');let b=10*w+6.25*h-5*a+(sex==='m'?5:-161),k=Math.max(1200,b*load+goal),p1=1.4*w,p2=2*w,c1=3*w,c2=load>=1.7?7*w:5*w;show('s-result',`<p>الطاقة اليومية التقديرية</p><div class="big">${Math.round(k)} kcal</div><p>البروتين: <b>${Math.round(p1)}–${Math.round(p2)} جم/يوم</b></p><p>الكربوهيدرات: <b>${Math.round(c1)}–${Math.round(c2)} جم/يوم</b></p><p class="small">تُعدّل الأرقام وفق نوع الرياضة ومدة التدريب والهدف والتحمل الفردي.</p>`)}
+function waist(){let w=num('w-waist'),h=num('w-height');if(!valid([w,h]))return alert('أدخل محيط الخصر والطول بصورة صحيحة');let r=w/h;show('w-result',`<div class="big">${r.toFixed(2)}</div><p>${r<.5?'أقل من نصف الطول — ضمن الهدف الإرشادي.':'نسبة نصف الطول أو أكثر — قد تشير إلى زيادة الدهون المركزية.'}</p>`)}
+function water(){let w=num('h-weight'),extra=num('h-activity');if(!valid([w]))return alert('أدخل الوزن بصورة صحيحة');let ml=w*30+extra;show('h-result',`<div class="big">${(ml/1000).toFixed(1)} لتر/يوم</div><p>تقدير مبدئي يشمل السوائل من المشروبات.</p>`)}
+function fat(){let a=num('f-age'),w=num('f-weight'),h=num('f-height'),sex=$('f-sex').value;if(!valid([a,w,h])||a<18||a>100)return alert('أدخل العمر (18–100) والوزن والطول بصورة صحيحة');let b=bmiValue(w,h),p=1.2*b+.23*a-10.8*(sex==='m'?1:0)-5.4;show('f-result',`<div class="big">${p.toFixed(1)}%</div><p>نسبة الدهون المقدرة</p>${p<3?'<p class="small">القيمة منخفضة جدًا وقد لا تكون دقيقة لهذه المعادلة.</p>':''}<p class="small">BMI المستخدم في الحساب: ${b.toFixed(1)}</p>`)}
+function muscle(){let a=num('m-age'),w=num('m-weight'),h=num('m-height'),sex=$('m-sex').value;if(!valid([a,w,h])||a<18||a>100)return alert('أدخل العمر (18–100) والوزن والطول بصورة صحيحة');let ffm=sex==='m'?0.407*w+0.267*h-19.2:0.252*w+0.473*h-48.3;show('m-result',`<div class="big">${ffm.toFixed(1)} كجم</div><p>الكتلة الخالية من الدهون المقدرة (FFM)</p><p>الدهون التقديرية المتبقية من الوزن: <b>${Math.max(0,w-ffm).toFixed(1)} كجم</b></p><p class="small">هذا تقدير تقريبي للأنسجة غير الدهنية وليس قياسًا مباشرًا للعضلات.</p>`)}
+
+
+function protein(){let w=num('p-weight'),m=num('p-meals'),factor=num('p-goal');if(!valid([w,m])||m>10)return alert('أدخل الوزن وعدد الوجبات بصورة صحيحة');let g=w*factor;show('p-result',`<div class="big">${g.toFixed(0)} جم/يوم</div><p>متوسط التوزيع على ${m} وجبات: <b>${(g/m).toFixed(1)} جم/وجبة</b></p><p class="small">المعامل المستخدم: ${factor.toFixed(1)} جم/كجم.</p>`)}
+function targetWeight(){let h=num('t-height'),cur=$('t-current').value.trim()===''?null:num('t-current'),goal=$('t-goal').value.trim()===''?null:num('t-goal');if(!valid([h]))return alert('أدخل الطول بصورة صحيحة');let hm=h/100,lo=18.5*hm*hm,hi=24.9*hm*hm,html=`<div class="big">${lo.toFixed(1)}–${hi.toFixed(1)} كجم</div><p>نطاق الوزن وفق BMI للبالغين.</p>`;if(cur&&cur>0)html+=`<p>الوزن الحالي مقارنة بالنطاق: ${cur<lo?`أقل من النطاق بنحو ${(lo-cur).toFixed(1)} كجم`:cur>hi?`أعلى من النطاق بنحو ${(cur-hi).toFixed(1)} كجم`:'داخل النطاق الحسابي'}.</p>`;if(goal&&goal>0)html+=`<p>مؤشر BMI عند الهدف: <b>${(goal/(hm*hm)).toFixed(1)}</b></p>`;show('t-result',html)}
+function progressWeight(){let a=num('pr-start'),b=num('pr-now'),w=num('pr-weeks');if(!valid([a,b,w]))return alert('أدخل القياسات والفترة بصورة صحيحة');let d=a-b,rate=d/w,pct=d/a*100;show('pr-result',`<div class="big">${d===0?'لا تغيّر':d>0?'نزول':'زيادة'} ${Math.abs(d).toFixed(1)} كجم</div><p>متوسط التغير: <b>${Math.abs(rate).toFixed(2)} كجم/أسبوع</b></p><p>التغير النسبي: <b>${Math.abs(pct).toFixed(1)}%</b></p>`)}
+function macros(){let p=num('ma-protein'),c=num('ma-carbs'),f=num('ma-fat');if([p,c,f].some(v=>!Number.isFinite(v)||v<0))return alert('أدخل قيمًا صفرية أو موجبة');let ep=p*4,ec=c*4,ef=f*9,total=ep+ec+ef;if(total<=0)return alert('أدخل كمية واحدة على الأقل');show('ma-result',`<div class="big">${Math.round(total)} kcal</div><p>البروتين: ${Math.round(ep)} kcal (${(ep/total*100).toFixed(1)}%)</p><p>الكربوهيدرات: ${Math.round(ec)} kcal (${(ec/total*100).toFixed(1)}%)</p><p>الدهون: ${Math.round(ef)} kcal (${(ef/total*100).toFixed(1)}%)</p>`)}
+function whr(){let w=num('wh-waist'),h=num('wh-hip'),sex=$('wh-sex').value;if(!valid([w,h]))return alert('أدخل محيطي الخصر والورك بصورة صحيحة');let r=w/h,limit=sex==='m'?.9:.85;show('wh-result',`<div class="big">${r.toFixed(2)}</div><p>${r>limit?'أعلى من الحد الإرشادي الشائع ('+limit.toFixed(2)+').':'لا يتجاوز الحد الإرشادي الشائع ('+limit.toFixed(2)+').'}</p>`)}
+
+function interpretInbody(){
+ let age=num('ib-age'),h=num('ib-height'),w=num('ib-weight'),sex=$('ib-sex').value;
+ if(!valid([age,h,w]))return alert('أدخل العمر والطول والوزن بصورة صحيحة');
+ let pbf=$('ib-pbf').value.trim()===''?null:Number($('ib-pbf').value);
+ let fat=$('ib-fat').value.trim()===''?null:Number($('ib-fat').value);
+ let smm=$('ib-smm').value.trim()===''?null:Number($('ib-smm').value);
+ let tbw=$('ib-tbw').value.trim()===''?null:Number($('ib-tbw').value);
+ let ffm=$('ib-ffm').value.trim()===''?null:Number($('ib-ffm').value);
+ let visceral=$('ib-visceral').value.trim();
+ let pbfRange=$('ib-pbf-range').value.trim(),smmRange=$('ib-smm-range').value.trim();
+ let bmi=w/((h/100)**2);
+ let items=[];
+ items.push(`<p><b>مؤشر كتلة الجسم:</b> ${bmi.toFixed(1)} — ${bmi<18.5?'أقل من نطاق الوزن المعتاد للبالغين':bmi<25?'ضمن النطاق المعتاد للبالغين':bmi<30?'أعلى من النطاق المعتاد للبالغين':'ضمن فئة السمنة حسب BMI'}.</p>`);
+ if(pbf!==null&&Number.isFinite(pbf)&&pbf>=0&&pbf<=100){
+  let msg=pbfRange?`قارنها بالنطاق الذي أدخلته (${esc(pbfRange)}).`:
+   (age<18?'لا تُفسّر نسبة الدهون للأطفال والمراهقين بحدود البالغين.':
+   `تفسيرها يعتمد على العمر والجنس والجهاز؛ لا نضع حكمًا قاطعًا دون النطاق المرجعي.`);
+  items.push(`<p><b>نسبة الدهون:</b> ${pbf.toFixed(1)}%. ${msg}</p>`);
+ }
+ if(fat!==null&&Number.isFinite(fat)&&fat>=0)items.push(`<p><b>كتلة الدهون:</b> ${fat.toFixed(1)} كجم من وزن الجسم.</p>`);
+ if(smm!==null&&Number.isFinite(smm)&&smm>=0)items.push(`<p><b>الكتلة العضلية الهيكلية (SMM):</b> ${smm.toFixed(1)} كجم. ${smmRange?`قارنها بالنطاق المرجعي (${esc(smmRange)}).`:'تحتاج إلى مقارنتها بالنطاق المرجعي الخاص بالجهاز والطول والجنس.'}</p>`);
+ if(ffm!==null&&Number.isFinite(ffm)&&ffm>=0)items.push(`<p><b>الكتلة الخالية من الدهون (FFM):</b> ${ffm.toFixed(1)} كجم؛ تشمل العضلات والماء والعظام والأعضاء، وليست العضلات وحدها.</p>`);
+ if(tbw!==null&&Number.isFinite(tbw)&&tbw>=0)items.push(`<p><b>ماء الجسم الكلي (TBW):</b> ${tbw.toFixed(1)} لتر. يتأثر بالترطيب وتوقيت القياس؛ لا يمكن الحكم عليه من رقم منفرد دون تفاصيل التقرير.</p>`);
+ if(visceral)items.push(`<p><b>قراءة الدهون الحشوية:</b> ${esc(visceral)}. يختلف معنى الرقم ووحدته حسب الشركة والجهاز؛ راجع المجال المرجعي المطبوع في التقرير.</p>`);
+ if(items.length===1)items.push('<p>أدخل قراءة واحدة أو أكثر من تقرير InBody للحصول على شرح إضافي.</p>');
+ show('ib-result',items.join('')+'<p class="small">النتيجة شرح عام للقراءات المدخلة وليست تشخيصًا أو بديلًا عن مراجعة اختصاصي.</p>');
+}
+
+function homaIR(){
+ let glucose=num('ho-glucose'),insulin=num('ho-insulin'),unit=$('ho-unit').value,cutRaw=$('ho-cutoff').value.trim(),cut=cutRaw===''?null:Number(cutRaw);
+ if(!valid([glucose,insulin]))return alert('أدخل سكر الدم والإنسولين الصائمين بقيم موجبة.');
+ if(unit==='mg'&&(glucose<40||glucose>600))return alert('راجع قيمة الجلوكوز ووحدتها؛ القيمة المدخلة خارج نطاق التحقق المبدئي.');
+ if(unit==='mmol'&&(glucose<2.2||glucose>33.3))return alert('راجع قيمة الجلوكوز ووحدتها؛ القيمة المدخلة خارج نطاق التحقق المبدئي.');
+ if(insulin>300)return alert('راجع قيمة الإنسولين ووحدتها.');
+ if(cut!==null&&(!Number.isFinite(cut)||cut<=0))return alert('أدخل حد مقارنة موجبًا أو اترك الحقل فارغًا.');
+ let value=unit==='mg'?(glucose*insulin)/405:(glucose*insulin)/22.5;
+ let html=`<div class="big">${value.toFixed(2)}</div><p><b>مؤشر HOMA-IR التقديري</b></p>`;
+ if(cut!==null)html+=`<p>${value>=cut?'النتيجة تساوي أو تتجاوز':'النتيجة أقل من'} حد المقارنة الذي أدخلته (${cut.toFixed(2)}). هذا لا يثبت وجود مقاومة الإنسولين أو ينفيها.</p>`;
+ else html+='<p>لا يمكن تصنيف النتيجة إلى طبيعي أو مرتفع دون حد مرجعي مناسب للمختبر والسكان وطريقة التحليل.</p>';
+ html+=`<p class="small">القيم المدخلة: جلوكوز ${glucose} ${unit==='mg'?'mg/dL':'mmol/L'}، إنسولين ${insulin} µIU/mL. المعادلة المستخدمة: HOMA1-IR.</p><p class="small"><b>التفسير:</b> ارتفاع المؤشر قد يتماشى مع انخفاض حساسية الإنسولين في بعض السياقات، لكنه يتأثر بإفراز الإنسولين ووظيفة خلايا بيتا، ولا يغني عن تقييم سكر الصائم وHbA1c والتاريخ الصحي والفحص الطبي.</p>`;
+ show('ho-result',html);
+}
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+</script>
+
+
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+</body></html>
